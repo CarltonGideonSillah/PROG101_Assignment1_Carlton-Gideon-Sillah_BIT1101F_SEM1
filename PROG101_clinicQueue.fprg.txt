@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="PROG101_clinicQueue"/>
+        <attribute name="authors" value="user1"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-11-04 11:41:38 am"/>
+        <attribute name="created" value="dXNlcjE7RU1NQU5VRUwtMDFFTUo7MjAyNi0xMS0wMzswNjoyNjozOSBwbTsyODAz"/>
+        <attribute name="edited" value="dXNlcjE7RU1NQU5VRUwtMDFFTUo7MjAyNi0xMS0wNDsxMTo0MTozOCBhbTs0OzI4OTI="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="maxslots" type="Integer" array="False" size=""/>
+            <declare name="slotsBooked" type="Integer" array="False" size=""/>
+            <declare name="queueNumber" type="Integer" array="False" size=""/>
+            <declare name="patientName" type="String" array="False" size=""/>
+            <declare name="patientAge" type="Integer" array="False" size=""/>
+            <declare name="isNew" type="Boolean" array="False" size=""/>
+            <declare name="isEmergency" type="Boolean" array="False" size=""/>
+            <declare name="clinicOpen" type="Boolean" array="False" size=""/>
+            <assign variable="maxslots" expression="1"/>
+            <assign variable="slotsBooked" expression="0"/>
+            <assign variable="queueNumber" expression="0"/>
+            <assign variable="clinicOpen" expression="true"/>
+            <output expression="&quot;Welcome to the Community Clinic Queue System&quot;" newline="True"/>
+            <while expression="clinicOpen== true">
+                <output expression="&quot;Is this a new patient? True or False&quot;" newline="True"/>
+                <input variable="isNew"/>
+                <if expression="isNew == true">
+                    <then>
+                        <output expression="&quot;Enter the patient's name&quot;" newline="True"/>
+                        <input variable="patientName"/>
+                        <output expression="&quot;Enter the patient's age&quot;" newline="True"/>
+                        <input variable="patientAge"/>
+                    </then>
+                    <else/>
+                </if>
+                <output expression="&quot;Is this an emergency? Type true or false&quot;" newline="True"/>
+                <input variable="isEmergency"/>
+                <if expression="isEmergency == true">
+                    <then>
+                        <output expression="&quot;EMERGENCY:patient moved to the front of the queue. Alert the doctor now.&quot;" newline="True"/>
+                    </then>
+                    <else>
+                        <if expression="slotsBooked &lt; maxslots">
+                            <then>
+                                <assign variable="slotsBooked" expression="slotsBooked +1"/>
+                                <assign variable="queueNumber" expression="queueNumber +1"/>
+                                <output expression="&quot;Appointment booked. Your queue number is&quot; &amp; queueNumber" newline="True"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;No slots left today.Please come back tomorrow&quot;" newline="True"/>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+                <output expression="&quot;Is this clinic still open? Type true or false&quot;" newline="True"/>
+                <input variable="clinicOpen"/>
+            </while>
+            <output expression="&quot;clinic closed. Thank you for using the community clinic queue system&quot;" newline="True"/>
+        </body>
+    </function>
+    <function name="Registerpatient" type="String" variable="pName">
+        <parameters/>
+        <body/>
+    </function>
+</flowgorithm>

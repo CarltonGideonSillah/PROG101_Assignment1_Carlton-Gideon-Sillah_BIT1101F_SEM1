@@ -1,0 +1,51 @@
+PROG101 Assignment 1: Clinic Queue and Appointment System
+Pseudocode
+
+START ClinicQueueSystem
+    CONSTANT maxslots = 20
+    DECLARE slotsBooked, queueNumber, patientAge AS Integer
+    DECLARE patientName AS String
+    DECLARE isNew, isEmergency, clinicOpen AS Boolean
+    SET slotsBooked = 0
+    SET queueNumber = 0
+    SET clinicOpen = true
+    DISPLAY "Welcome to the Community Clinic Queue System"
+    WHILE clinicOpen = true DO
+        DISPLAY "Is this a new patient? Type true or false"
+        INPUT isNew
+        IF isNew = true THEN
+            CALL RegisterPatient()
+        END IF
+        CALL TriagePatient()
+        IF isEmergency = true THEN
+            DISPLAY "EMERGENCY: patient moved to the front of the queue. Alert the doctor now."
+        ELSE
+            CALL BookAppointment()
+        END IF
+        DISPLAY "Is the clinic still open? Type true or false"
+        INPUT clinicOpen
+    END WHILE
+    DISPLAY "Clinic closed. Thank you for using the Community Clinic Queue System."
+END
+
+MODULE RegisterPatient()
+    DISPLAY "Enter the patient's name"
+    INPUT patientName
+    DISPLAY "Enter the patient's age"
+    INPUT patientAge
+END MODULE
+
+MODULE TriagePatient()
+    DISPLAY "Is this an emergency? Type true or false"
+    INPUT isEmergency
+END MODULE
+
+MODULE BookAppointment()
+    IF slotsBooked < maxslots THEN
+        slotsBooked = slotsBooked + 1
+        queueNumber = queueNumber + 1
+        DISPLAY "Appointment booked. Your queue number is " & queueNumber
+    ELSE
+        DISPLAY "No slots left today. Please come back tomorrow."
+    END IF
+END MODULE
